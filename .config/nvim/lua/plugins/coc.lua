@@ -18,6 +18,12 @@ return {
         vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
       end
 
+      -- ghcup is only on $PATH through ~/.zshrc, without it the HLS wrapper finds no ghc or cabal from a desktop entry
+      local ghcup_bin = vim.fn.expand "~/.ghcup/bin"
+      if vim.fn.isdirectory(ghcup_bin) == 1 and not vim.env.PATH:find(ghcup_bin, 1, true) then
+        vim.env.PATH = ghcup_bin .. ":" .. vim.env.PATH
+      end
+
       -- node is installed through nvm, so it is only on $PATH inside a login
       -- shell. Launched from a desktop entry, coc would fail to start. Pin the
       -- newest nvm node when nothing is on $PATH.
