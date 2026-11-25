@@ -14,6 +14,7 @@ return {
         "markdown",
         "markdown_inline",
         "haskell",
+        "c_sharp",
       },
     },
   },

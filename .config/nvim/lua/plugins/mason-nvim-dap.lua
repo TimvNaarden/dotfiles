@@ -7,7 +7,9 @@ return {
       "mfussenegger/nvim-dap",
     },
     opts = {
-      handlers = {},
+      handlers = {
+        coreclr = function() end, -- nvim-dap.lua owns coreclr, the default adds a second "NetCoreDbg: Launch" entry
+      },
     },
   },
 }

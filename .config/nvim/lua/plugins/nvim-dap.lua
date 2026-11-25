@@ -55,14 +55,23 @@ return {
       dap.configurations.cs = {
         {
           type = "coreclr",
-          name = "Launch SpectralRenderer",
+          name = "Launch project",
           request = "launch",
+          -- Builds the *.csproj in cwd and returns bin/Debug/<tfm>/<csproj name>.dll
           program = function()
-            -- Always build before debugging
-            vim.fn.system "dotnet build -c Debug"
-            return vim.fn.getcwd() .. "/bin/Debug/net10.0/SpectralRenderer.dll"
+            local csproj = vim.fn.glob(vim.fn.getcwd() .. "/*.csproj", false, true)[1]
+            if not csproj then
+              return vim.fn.input("Path to dll: ", vim.fn.getcwd() .. "/bin/Debug/", "file")
+            end
+            local result = vim.system({ "dotnet", "build", csproj, "-c", "Debug" }, { text = true }):wait()
+            if result.code ~= 0 then
+              vim.notify(result.stdout, vim.log.levels.ERROR, { title = "dotnet build" })
+              return require("dap").ABORT
+            end
+            local name = vim.fn.fnamemodify(csproj, ":t:r")
+            return vim.fn.glob(vim.fn.getcwd() .. "/bin/Debug/*/" .. name .. ".dll", false, true)[1]
           end,
-          cwd = vim.fn.getcwd() .. "/bin/Debug/net10.0/",
+          cwd = "${workspaceFolder}", -- same as dotnet run, so relative paths like Context/Orderbestand.txt resolve
         },
       }
     end,

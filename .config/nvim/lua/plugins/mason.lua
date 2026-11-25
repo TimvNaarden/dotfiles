@@ -16,6 +16,8 @@ return {
         "clang-format", -- conform: c, cpp
         "codelldb", -- nvim-dap: c, cpp
         "js-debug-adapter", -- nvim-dap: javascript, typescript
+        "netcoredbg", -- nvim-dap: cs
+        "roslyn", -- roslyn.nvim: cs, the only language server coc does not own
       },
       registries = {
         "github:mason-org/mason-registry",
