@@ -127,6 +127,18 @@ return {
         desc = "Setup formatexpr specified filetype(s)",
       })
 
+      vim.api.nvim_create_autocmd("FileType", {
+        group = "CocGroup",
+        pattern = "c,cpp",
+        callback = function(ev)
+          keyset("n", "<leader>cs", "<cmd>CocCommand clangd.switchSourceHeader<CR>", {
+            buffer = ev.buf,
+            desc = "Switch source/header",
+          })
+        end,
+        desc = "clangd source/header switch",
+      })
+
       -- Custom filetypes/treesitter registration kept from your old config
       vim.filetype.add {
         extension = {

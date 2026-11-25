@@ -83,8 +83,7 @@
         "esp32:esp32:esp32s3"
       ],
       "filetypes": [
-        "arduino",
-        "cpp"
+        "arduino"
       ]
     }
   },
