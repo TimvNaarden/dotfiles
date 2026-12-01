@@ -7,7 +7,10 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 alias p="pnpm"
+alias wtm="wt-manager"
+
 eval "$(zoxide init zsh)"
+command -v wt-manager > /dev/null && source <(wt-manager completion zsh)
 
 bindkey "\E[1~" beginning-of-line
 bindkey "\E[4~" end-of-line

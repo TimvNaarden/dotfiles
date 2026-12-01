@@ -44,4 +44,6 @@
   "[csharp]": {
     "editor.defaultFormatter": "muhammad-sammy.csharp",
   },
+  "git-blame.config.showBlameInline": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
 }

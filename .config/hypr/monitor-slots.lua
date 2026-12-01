@@ -4,6 +4,7 @@
 -- block once allocated, so numbering does not shuffle as you re-dock.
 return {
 	["FALLBACK"] = 1,
+	["HEADLESS-1"] = 2,
 	["desc:AOC Q27G2SG4 XFXP5HA000434"] = 2,
 	["desc:BOE 0x094A"] = 1,
 	["desc:Dell Inc. DELL U2715H GH85D5310BML"] = 4,
